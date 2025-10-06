@@ -1,0 +1,49 @@
+<html>
+<body>
+    <!--INTEREST CALCULATOR-->
+    <div>
+        <hr>
+        <p>Interest calculator</p>
+        <input id="principle" type="number" placeholder="principle" steps="0.01" /><br>
+        <input id="interest" type="number" placeholder="interest ex: 2.5%" steps="0.01" /><br>
+        <input id="tenure" type="number" placeholder="tenure ex: 7" steps="0.01" /><br>
+        <span id="output">0.0</span>
+        <hr>
+    </div>
+    <!--INTEREST CALCULATOR-->
+    <script>
+        const principle = document.getElementById("principle");
+        const interest = document.getElementById("interest");
+        const tenure = document.getElementById("tenure");
+        
+        const output = document.getElementById("output");
+        
+        function calculateProfit() {
+            try {
+                let p = Number.parseFloat(principle.value);
+                let i = Number.parseFloat(interest.value);
+                let t = Number.parseFloat(tenure.value);
+                
+                let profit = p * i * t;
+                profit = profit / (100*365);
+                output.innerText = profit.toFixed(2);
+            } catch(err) {
+                output.innerText = err;
+            }
+        }
+        
+        principle.addEventListener('input' , function(e) {
+            calculateProfit();
+        });
+        
+        interest.addEventListener('input' , function(e) {
+            calculateProfit();
+        });
+        
+        tenure.addEventListener('input' , function(e) {
+            calculateProfit();
+        });
+        
+    </script>
+</body>
+</html>
